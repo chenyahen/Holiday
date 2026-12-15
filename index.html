@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>【璇の快樂time】｜2027 育兒與請假小手帳</title>
+    <style>
+        /* ==========================================
+           1. 全域變數與高對比實心可愛配色 (嚴格無漸層)
+           ========================================== */
+        :root {
+            --bg-cream: #FFFDF9;
+            --dot-color: #F3E8D8;
+            --card-white: #FFFFFF;
+            --cocoa-dark: #4A3525;
+            --cocoa-mid: #6E5341;
+            --cocoa-light: #947866;
+            --border-cream: #EEDBC7;
+
+            /* 育兒假：草莓牛奶粉 */
+            --parental-bg: #FFE4E6;
+            --parental-border: #FDA4AF;
+            --parental-pill: #FFF1F2;
+            --berry-red: #BE123C;
+            --pink-badge: #EC4899;
+            --pink-dashed: #F472B6;
+
+            /* 生理假：蜜桃粉 */
+            --menstrual-bg: #FCE7F3;
+            --menstrual-border: #F9A8D4;
+            --menstrual-text: #9D174D;
+
+            /* 家庭照顧假：鼠尾草薄荷綠 */
+            --family-bg: #DCFCE7;
+            --family-border: #86EFAC;
+            --family-text: #166534;
+
+            /* 特休假：暖陽蜂蜜黃 */
+            --annual-bg: #FEF3C7;
+            --annual-border: #FCD34D;
+            --annual-text: #92400E;
+
+            /* 加班補休：薰衣草粉紫 */
+            --comp-bg: #F3E8FF;
+            --comp-border: #D8B4FE;
+            --comp-text: #6B21A8;
+
+            --font-cute: "PingFang TC", "Microsoft JhengHei", "Hiragino Maru Gothic ProN", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+            color: var(--cocoa-dark);
+            font-family: var(--font-cute);
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        button, input, select {
+            font-family: var(--font-cute);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 可愛果凍按鈕按壓感 */
+        .jelly-btn {
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            user-select: none;
+        }
+        .jelly-btn:active {
+            transform: translateY(2px);
+            box-shadow: none !important;
+        }
+        .jelly-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ==========================================
+           2. 頂部標題卡片與操作按鈕
+           ========================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: var(--bg-cream);
+            border-bottom: 2px solid var(--border-cream);
+            padding: 10px 12px;
+        }
+
+        .header-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .title-card {
+            background-color: var(--card-white);
+            border: 3px dashed var(--pink-dashed);
+            border-radius: 24px;
+            padding: 7px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 rgba(244, 114, 182, 0.2);
+            min-width: 0;
+        }
+
+        .main-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: var(--berry-red);
+            letter-spacing: 0.5px;
+            text-shadow:
+                -1.5px -1.5px 0 #FFFFFF,
+                 1.5px -1.5px 0 #FFFFFF,
+                -1.5px  1.5px 0 #FFFFFF,
+                 1.5px  1.5px 0 #FFFFFF,
+                 0 2px 0 rgba(244, 114, 182, 0.25);
+        }
+
+        .sub-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .pill-btn {
+            min-height: 40px;
+            padding: 0 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.12);
+        }
+
+        .pill-btn-cream {
+            background-color: #FDF3E7;
+            color: var(--cocoa-dark);
+            border: 2px solid var(--border-cream);
+        }
+
+        .pill-btn-pink {
+            background-color: var(--menstrual-bg);
+            color: var(--berry-red);
+            border: 2px solid var(--pink-dashed);
+        }
+
+        /* ==========================================
+           3. 頂部可展開抽屜 (設定與備份)
+           ========================================== */
+        .drawer-box {
+            max-width: 520px;
+            margin: 10px auto 2px;
+            background-color: var(--card-white);
+            border: 2.5px solid var(--border-cream);
+            border-radius: 22px;
+            padding: 14px;
+            box-shadow: 0 4px 12px rgba(74, 53, 37, 0.08);
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .close-mini-btn {
+            background-color: var(--menstrual-bg);
+            color: var(--berry-red);
+            border: 1.5px solid var(--pink-dashed);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .settings-section-box {
+            background-color: var(--parental-pill);
+            border: 2px solid var(--parental-border);
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .settings-section-title {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--berry-red);
+            margin-bottom: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .input-tile {
+            background-color: var(--card-white);
+            border: 1.5px solid var(--border-cream);
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        .input-tile label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+            margin-bottom: 4px;
+        }
+
+        .input-tile input {
+            width: 100%;
+            height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-cream);
+            background-color: var(--bg-cream);
+            padding: 0 8px;
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .save-settings-btn {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 10px;
+            border-radius: 14px;
+            background-color: var(--pink-badge);
+            border: 2px solid var(--berry-red);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 900;
+            box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+        }
+
+        .backup-btn {
+            min-height: 46px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.1);
+        }
+
+        /* ==========================================
+           4. 主畫面首屏極簡一覽 (無內嵌表單與明細)
+           ========================================== */
+        .main-container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 14px 12px calc(116px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 主視覺卡片：🧸 2027 新制育兒假 */
+        .hero-card {
+            background-color: var(--parental-bg);
+            border: 2px solid var(--parental-border);
+            border-radius: 24px;
+            padding: 15px;
+            box-shadow: 0 4px 0 rgba(253, 164, 175, 0.35);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hero-tag {
+            background-color: var(--parental-pill);
+            color: var(--berry-red);
+            border: 1.5px solid var(--parental-border);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hero-stat-box {
+            background-color: var(--card-white);
+            border: 2px solid var(--parental-border);
+            border-radius: 18px;
+            padding: 12px;
+        }
+
+        .stat-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .stat-used-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--berry-red);
+        }
+
+        .stat-num-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .stat-big-berry {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--berry-red);
+        }
+
+        .stat-big-cocoa {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--cocoa-dark);
+        }
+
+        .stat-unit {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+        }
+
+        .stat-sub-note {
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+        }
+
+        /* 前6個月 180天有薪額度進度條區 */
+        .paid180-box {
+            margin-top: 12px;
+            background-color: var(--card-white);
+            border: 2px solid var(--parental-border);
+            border-radius: 16px;
+            padding: 10px 12px;
+        }
+
+        .paid180-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .paid180-rem {
+            color: var(--berry-red);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #FCE7F3;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 7px 0 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--pink-badge);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .paid180-foot {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+        }
+
+        /* 公司內部假別 2x2 實心粉彩網格 */
+        .company-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .leave-card {
+            border-radius: 22px;
+            padding: 13px;
+            border-width: 2px;
+            border-style: solid;
+            box-shadow: 0 3px 0 rgba(74, 53, 37, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-menstrual {
+            background-color: var(--menstrual-bg);
+            border-color: var(--menstrual-border);
+            color: var(--menstrual-text);
+        }
+
+        .card-family {
+            background-color: var(--family-bg);
+            border-color: var(--family-border);
+            color: var(--family-text);
+        }
+
+        .card-annual {
+            background-color: var(--annual-bg);
+            border-color: var(--annual-border);
+            color: var(--annual-text);
+        }
+
+        .card-comp {
+            background-color: var(--comp-bg);
+            border-color: var(--comp-border);
+            color: var(--comp-text);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .annual-badge {
+            background-color: var(--card-white);
+            color: var(--annual-text);
+            border: 1.5px solid var(--annual-border);
+            border-radius: 999px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .comp-btns {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .comp-quick-btn {
+            background-color: var(--card-white);
+            color: var(--comp-text);
+            border: 1.5px solid var(--comp-border);
+            border-radius: 8px;
+            padding: 3px 7px;
+            font-size: 11px;
+            font-weight: 900;
+            box-shadow: 0 1.5px 0 rgba(107, 33, 168, 0.18);
+        }
+
+        .card-num-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin: 10px 0 6px;
+        }
+
+        .card-rem-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--cocoa-dark);
+        }
+
+        .card-big-num {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--cocoa-dark);
+        }
+
+        .card-foot {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+        }
+
+        /* ==========================================
+           5. 底部固定快捷列 (5 假別 + 1 明細按鈕)
+           ========================================== */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background-color: var(--card-white);
+            border-top: 2px solid #FBCFE8;
+            padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 16px rgba(74, 53, 37, 0.08);
+        }
+
+        .dock-inner {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .dock-tip {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--cocoa-mid);
+            margin-bottom: 6px;
+            padding: 0 2px;
+        }
+
+        .dock-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .dock-5-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .dock-btn {
+            min-height: 60px;
+            border-radius: 15px;
+            border-width: 2px;
+            border-style: solid;
+            padding: 5px 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.1);
+            min-width: 0;
+        }
+
+        .dock-icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .dock-label {
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .dock-rem-badge {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--cocoa-dark);
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .dock-divider {
+            width: 2px;
+            background-color: var(--border-cream);
+            border-radius: 2px;
+            margin: 4px 1px;
+            flex-shrink: 0;
+        }
+
+        .dock-records-btn {
+            position: relative;
+            width: 58px;
+            flex-shrink: 0;
+            background-color: var(--cocoa-dark);
+            border-color: var(--cocoa-dark);
+            color: #FFFFFF;
+            box-shadow: 0 2.5px 0 rgba(74, 53, 37, 0.25);
+        }
+
+        .dock-count-badge {
+            position: absolute;
+            top: -5px;
+            right: -3px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background-color: var(--pink-badge);
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        /* ==========================================
+           6. 全螢幕視窗 (登記視窗 & 明細視窗)
+           ========================================== */
+        .fullscreen-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: var(--bg-cream);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background-color: var(--card-white);
+            border-bottom: 2px solid var(--border-cream);
+            padding: 12px 14px;
+            flex-shrink: 0;
+        }
+
+        .modal-header-inner {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .modal-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .modal-close-btn {
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 14px;
+            background-color: #FDF3E7;
+            border: 2px solid var(--border-cream);
+            color: var(--cocoa-dark);
+            font-size: 14px;
+            font-weight: 900;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.1);
+        }
+
+        .pill-scroll-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-top: 10px;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .pill-scroll-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-pill {
+            flex-shrink: 0;
+            min-height: 38px;
+            padding: 0 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            border: 2px solid var(--border-cream);
+            background-color: var(--bg-cream);
+            color: var(--cocoa-mid);
+        }
+
+        .tab-pill.active {
+            background-color: var(--cocoa-dark);
+            border-color: var(--cocoa-dark);
+            color: #FFFFFF;
+        }
+
+        .modal-active-status {
+            margin-top: 8px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 900;
+            border: 1.5px solid;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-body {
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control-lg {
+            width: 100%;
+            height: 52px;
+            border-radius: 16px;
+            border: 2px solid var(--border-cream);
+            background-color: var(--card-white);
+            padding: 0 14px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .form-control-lg:focus {
+            outline: none;
+            border-color: var(--pink-badge);
+        }
+
+        .duration-4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .dur-btn {
+            min-height: 48px;
+            border-radius: 14px;
+            background-color: var(--card-white);
+            border: 2px solid var(--border-cream);
+            color: var(--cocoa-dark);
+            font-size: 12px;
+            font-weight: 900;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.08);
+        }
+
+        .dur-btn.selected {
+            background-color: var(--parental-bg);
+            border-color: var(--pink-badge);
+            color: var(--berry-red);
+        }
+
+        .warning-banner {
+            background-color: #FFE4E6;
+            border: 2px solid #FB7185;
+            color: #9F1239;
+            border-radius: 16px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1.45;
+        }
+
+        .preview-strip {
+            background-color: #FDF3E7;
+            border: 2px solid var(--border-cream);
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .modal-footer {
+            background-color: var(--card-white);
+            border-top: 2px solid var(--border-cream);
+            padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+            flex-shrink: 0;
+        }
+
+        .modal-footer-inner {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .confirm-submit-btn {
+            width: 100%;
+            min-height: 54px;
+            border-radius: 18px;
+            background-color: var(--pink-badge);
+            border: 2px solid var(--berry-red);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: 0 4px 0 rgba(190, 18, 60, 0.28);
+        }
+
+        /* 明細列表卡片 */
+        .records-summary-bar {
+            background-color: var(--annual-bg);
+            border: 2px solid var(--annual-border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--annual-text);
+        }
+
+        .record-card {
+            background-color: var(--card-white);
+            border: 2px solid var(--border-cream);
+            border-radius: 18px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.06);
+        }
+
+        .record-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .record-badges-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .rec-type-badge {
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            border: 1.5px solid;
+        }
+
+        .rec-date-text {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+        }
+
+        .rec-days-badge {
+            background-color: var(--cocoa-dark);
+            color: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .rec-note-text {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cocoa-mid);
+            word-break: break-all;
+        }
+
+        .rec-delete-btn {
+            min-height: 42px;
+            padding: 0 11px;
+            border-radius: 12px;
+            background-color: #FFF1F2;
+            border: 1.5px solid #FDA4AF;
+            color: var(--berry-red);
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .empty-card {
+            text-align: center;
+            padding: 40px 16px;
+            background-color: var(--card-white);
+            border: 2.5px dashed var(--border-cream);
+            border-radius: 22px;
+        }
+
+        /* ==========================================
+           7. 自訂確認視窗與 Toast 通知
+           ========================================== */
+        .dialog-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background-color: rgba(74, 53, 37, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .dialog-box {
+            width: 100%;
+            max-width: 360px;
+            background-color: var(--card-white);
+            border: 3px solid var(--pink-dashed);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(74, 53, 37, 0.22);
+        }
+
+        .dialog-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--cocoa-dark);
+            margin-bottom: 8px;
+        }
+
+        .dialog-msg {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--cocoa-mid);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .dialog-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .toast-wrap {
+            position: fixed;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            width: 92%;
+            max-width: 400px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toast-pill {
+            background-color: var(--cocoa-dark);
+            color: #FFFFFF;
+            border: 2px solid var(--pink-dashed);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 900;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(74, 53, 37, 0.25);
+        }
+
+        .toast-pill.error {
+            background-color: var(--berry-red);
+            border-color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast 提示容器 -->
+    <div id="toast-container" class="toast-wrap" aria-live="polite"></div>
+
+    <!-- 自訂確認對話框 (不使用 alert/confirm) -->
+    <div id="confirm-dialog" class="dialog-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="dialog-box">
+            <div id="confirm-title" class="dialog-title">🐰 確認操作</div>
+            <div id="confirm-msg" class="dialog-msg">確定要執行嗎？</div>
+            <div class="dialog-actions">
+                <button type="button" id="confirm-cancel" class="jelly-btn pill-btn pill-btn-cream" style="justify-content:center; min-height:44px;">取消</button>
+                <button type="button" id="confirm-ok" class="jelly-btn pill-btn" style="justify-content:center; min-height:44px; background-color:var(--pink-badge); border:2px solid var(--berry-red); color:#FFFFFF;">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         1. 頂部標題卡片與設定/備份按鈕
+         ========================================== -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="title-card">
+                <div>
+                    <h1 class="main-title">【璇の快樂time】</h1>
+                    <div class="sub-title">2027 育兒與請假小手帳 🧸</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" onclick="toggleDrawer('settings-drawer')" class="jelly-btn pill-btn pill-btn-cream">
+                    <span>⚙️</span><span>設定</span>
+                </button>
+                <button type="button" onclick="toggleDrawer('backup-drawer')" class="jelly-btn pill-btn pill-btn-pink">
+                    <span>💾</span><span>備份</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 抽屜 A：⚙️ 設定總額度 -->
+        <div id="settings-drawer" class="drawer-box hidden">
+            <div class="drawer-head">
+                <span>⚙️ 設定總額度</span>
+                <button type="button" onclick="toggleDrawer('settings-drawer')" class="jelly-btn close-mini-btn">收合 ▲</button>
+            </div>
+
+            <div class="settings-section-box">
+                <div class="settings-section-title">🧸 2027 新制育兒假額度</div>
+                <div class="grid-2">
+                    <div class="input-tile">
+                        <label for="set-under3">育兒假 3歲前上限 (天)</label>
+                        <input type="number" id="set-under3" value="30" min="0" max="180" step="1">
+                    </div>
+                    <div class="input-tile">
+                        <label for="set-total9">育兒假 9歲前總上限 (天)</label>
+                        <input type="number" id="set-total9" value="60" min="0" max="180" step="1">
+                    </div>
+                    <div class="input-tile" style="grid-column: span 2;">
+                        <label for="set-prior">先前已請整段育嬰留停天數 (天)</label>
+                        <input type="number" id="set-prior" value="0" min="0" max="180" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="input-tile" style="border-color:var(--menstrual-border);">
+                    <label for="set-menstrual" style="color:var(--menstrual-text);">🌸 生理假 (天)</label>
+                    <input type="number" id="set-menstrual" value="3" min="0" max="365" step="0.125">
+                </div>
+                <div class="input-tile" style="border-color:var(--family-border);">
+                    <label for="set-family" style="color:var(--family-text);">🏡 家庭照顧假 (天)</label>
+                    <input type="number" id="set-family" value="7" min="0" max="365" step="0.125">
+                </div>
+                <div class="input-tile" style="border-color:var(--annual-border);">
+                    <label for="set-annual" style="color:var(--annual-text);">☀️ 特休假 (116/7/1起)</label>
+                    <input type="number" id="set-annual" value="0" min="0" max="365" step="0.125">
+                </div>
+                <div class="input-tile" style="border-color:var(--comp-border);">
+                    <label for="set-comp" style="color:var(--comp-text);">⚡ 加班補休 (天)</label>
+                    <input type="number" id="set-comp" value="1" min="0" max="365" step="0.125">
+                </div>
+            </div>
+
+            <button type="button" onclick="saveSettingsFromDrawer()" class="jelly-btn save-settings-btn">
+                💾 儲存設定
+            </button>
+        </div>
+
+        <!-- 抽屜 B：💾 備份與匯出 -->
+        <div id="backup-drawer" class="drawer-box hidden">
+            <div class="drawer-head">
+                <span>💾 備份與匯出</span>
+                <button type="button" onclick="toggleDrawer('backup-drawer')" class="jelly-btn close-mini-btn">收合 ▲</button>
+            </div>
+            <div class="grid-2">
+                <button type="button" onclick="exportCSV()" class="jelly-btn backup-btn" style="background-color:var(--annual-bg); border:2px solid var(--annual-border); color:var(--annual-text);">
+                    📊 匯出 CSV 報表
+                </button>
+                <button type="button" onclick="exportJSON()" class="jelly-btn backup-btn" style="background-color:var(--family-bg); border:2px solid var(--family-border); color:var(--family-text);">
+                    📥 下載 JSON 備份
+                </button>
+                <label class="jelly-btn backup-btn" style="grid-column: span 2; background-color:var(--comp-bg); border:2px solid var(--comp-border); color:var(--comp-text);">
+                    📤 匯入 JSON 還原
+                    <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. 主畫面首屏極簡一覽
+         ========================================== -->
+    <main class="main-container">
+
+        <!-- 主卡片：🧸 2027 新制育兒假 -->
+        <section class="hero-card" aria-label="2027 新制育兒假">
+            <div class="hero-top">
+                <h2 class="hero-title">🧸 2027 新制育兒假</h2>
+                <span class="hero-tag">一般標準額度（無第7個月額外津貼）</span>
+            </div>
+
+            <div class="hero-stats-grid">
+                <!-- 滿 3 歲前剩餘 -->
+                <div class="hero-stat-box">
+                    <div class="stat-label-row">
+                        <span>滿 3 歲前剩餘</span>
+                        <span id="lbl-under3-used" class="stat-used-mini">已請 0 天</span>
+                    </div>
+                    <div class="stat-num-row">
+                        <span id="val-under3-rem" class="stat-big-berry">30</span>
+                        <span id="val-under3-max" class="stat-unit">/ 30 天</span>
+                    </div>
+                    <div id="lbl-deferred-hint" class="stat-sub-note">未用完可遞延至 9 歲前</div>
+                </div>
+
+                <!-- 滿 9 歲前總剩餘 -->
+                <div class="hero-stat-box">
+                    <div class="stat-label-row">
+                        <span>滿 9 歲前總剩餘</span>
+                        <span id="lbl-total9-used" class="stat-used-mini">已請 0 天</span>
+                    </div>
+                    <div class="stat-num-row">
+                        <span id="val-total9-rem" class="stat-big-cocoa">60</span>
+                        <span id="val-total9-max" class="stat-unit">/ 60 天</span>
+                    </div>
+                    <div id="lbl-deferred-days" class="stat-sub-note">含 3 歲前可遞延 30 天</div>
+                </div>
+            </div>
+
+            <!-- 前 6 個月有薪留停總額度 (180 天上限) -->
+            <div class="paid180-box">
+                <div class="paid180-top">
+                    <span>前 6 個月有薪留停總額度（180 天上限）</span>
+                    <span id="lbl-paid180-rem" class="paid180-rem">剩餘 180 天</span>
+                </div>
+                <div class="progress-track">
+                    <div id="bar-paid180" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div id="lbl-paid180-detail" class="paid180-foot">
+                    已用 0 天（整段留停 0 天 + 單日育兒假 0 天）
+                </div>
+            </div>
+        </section>
+
+        <!-- 公司內部四大假別 2x2 網格 -->
+        <section class="company-grid" aria-label="公司內部假別">
+
+            <!-- Card 1: 🌸 生理假 -->
+            <div class="leave-card card-menstrual">
+                <div class="card-head">
+                    <span class="card-title">🌸 生理假</span>
+                </div>
+                <div class="card-num-row">
+                    <span class="card-rem-label">剩餘</span>
+                    <span id="val-menstrual-rem" class="card-big-num">3</span>
+                    <span class="card-rem-label">天</span>
+                </div>
+                <div id="foot-menstrual" class="card-foot">已請 0 / 總額 3 天</div>
+            </div>
+
+            <!-- Card 2: 🏡 家庭照顧假 -->
+            <div class="leave-card card-family">
+                <div class="card-head">
+                    <span class="card-title">🏡 家庭照顧假</span>
+                </div>
+                <div class="card-num-row">
+                    <span class="card-rem-label">剩餘</span>
+                    <span id="val-family-rem" class="card-big-num">7</span>
+                    <span class="card-rem-label">天</span>
+                </div>
+                <div id="foot-family" class="card-foot">已請 0 / 總額 7 天</div>
+            </div>
+
+            <!-- Card 3: ☀️ 特休假 -->
+            <div class="leave-card card-annual">
+                <div class="card-head">
+                    <span class="card-title">☀️ 特休假</span>
+                    <span class="annual-badge">116/7/1 起生效</span>
+                </div>
+                <div class="card-num-row">
+                    <span class="card-rem-label">剩餘</span>
+                    <span id="val-annual-rem" class="card-big-num">0</span>
+                    <span class="card-rem-label">天</span>
+                </div>
+                <div id="foot-annual" class="card-foot">已請 0 / 總額 0 天</div>
+            </div>
+
+            <!-- Card 4: ⚡ 加班補休 -->
+            <div class="leave-card card-comp">
+                <div class="card-head">
+                    <span class="card-title">⚡ 加班補休</span>
+                    <div class="comp-btns">
+                        <button type="button" onclick="quickAddComp(0.125)" class="jelly-btn comp-quick-btn" title="增加 1 小時補休">+1hr</button>
+                        <button type="button" onclick="quickAddComp(0.5)" class="jelly-btn comp-quick-btn" title="增加 0.5 天補休">+0.5天</button>
+                    </div>
+                </div>
+                <div class="card-num-row">
+                    <span class="card-rem-label">剩餘</span>
+                    <span id="val-comp-rem" class="card-big-num">1</span>
+                    <span class="card-rem-label">天</span>
+                </div>
+                <div id="foot-comp" class="card-foot">已請 0 / 總額 1 天</div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         3. 底部固定快捷列 (5 假別 + 1 明細按鈕)
+         ========================================== -->
+    <nav class="bottom-dock" aria-label="底部快捷操作列">
+        <div class="dock-inner">
+            <div class="dock-tip">
+                <span>✨ 點選假別登記請假</span>
+                <span>右側查看明細 📋</span>
+            </div>
+            <div class="dock-row">
+                <div class="dock-5-grid">
+                    <button type="button" onclick="openRegisterModal('parental')" class="jelly-btn dock-btn" style="background-color:var(--parental-bg); border-color:var(--parental-border); color:var(--berry-red);">
+                        <span class="dock-icon">🧸</span>
+                        <span class="dock-label">育兒假</span>
+                        <span id="dock-rem-parental" class="dock-rem-badge">剩30天</span>
+                    </button>
+                    <button type="button" onclick="openRegisterModal('menstrual')" class="jelly-btn dock-btn" style="background-color:var(--menstrual-bg); border-color:var(--menstrual-border); color:var(--menstrual-text);">
+                        <span class="dock-icon">🌸</span>
+                        <span class="dock-label">生理假</span>
+                        <span id="dock-rem-menstrual" class="dock-rem-badge">剩3天</span>
+                    </button>
+                    <button type="button" onclick="openRegisterModal('family')" class="jelly-btn dock-btn" style="background-color:var(--family-bg); border-color:var(--family-border); color:var(--family-text);">
+                        <span class="dock-icon">🏡</span>
+                        <span class="dock-label">家照假</span>
+                        <span id="dock-rem-family" class="dock-rem-badge">剩7天</span>
+                    </button>
+                    <button type="button" onclick="openRegisterModal('annual')" class="jelly-btn dock-btn" style="background-color:var(--annual-bg); border-color:var(--annual-border); color:var(--annual-text);">
+                        <span class="dock-icon">☀️</span>
+                        <span class="dock-label">特休假</span>
+                        <span id="dock-rem-annual" class="dock-rem-badge">剩0天</span>
+                    </button>
+                    <button type="button" onclick="openRegisterModal('comp')" class="jelly-btn dock-btn" style="background-color:var(--comp-bg); border-color:var(--comp-border); color:var(--comp-text);">
+                        <span class="dock-icon">⚡</span>
+                        <span class="dock-label">補休</span>
+                        <span id="dock-rem-comp" class="dock-rem-badge">剩1天</span>
+                    </button>
+                </div>
+
+                <div class="dock-divider" aria-hidden="true"></div>
+
+                <button type="button" onclick="openRecordsModal()" class="jelly-btn dock-btn dock-records-btn" aria-label="開啟請假明細紀錄">
+                    <span id="dock-total-count" class="dock-count-badge">0</span>
+                    <span class="dock-icon">📋</span>
+                    <span class="dock-label">明細</span>
+                    <span class="dock-rem-badge" style="color:#FDE68A;">紀錄</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         4. 全螢幕請假登記視窗 (Register Modal)
+         ========================================== -->
+    <div id="register-modal" class="fullscreen-modal hidden" role="dialog" aria-modal="true" aria-label="登記請假">
+        <div class="modal-header">
+            <div class="modal-header-inner">
+                <div class="modal-top-bar">
+                    <h2 class="modal-title">✏️ 登記請假</h2>
+                    <button type="button" onclick="closeRegisterModal()" class="jelly-btn modal-close-btn">✕ 關閉</button>
+                </div>
+
+                <!-- 5 種假別頂部切換膠囊 -->
+                <div class="pill-scroll-row" id="reg-type-pills">
+                    <button type="button" data-type="parental" onclick="selectRegisterType('parental')" class="jelly-btn tab-pill active">🧸 育兒假</button>
+                    <button type="button" data-type="menstrual" onclick="selectRegisterType('menstrual')" class="jelly-btn tab-pill">🌸 生理假</button>
+                    <button type="button" data-type="family" onclick="selectRegisterType('family')" class="jelly-btn tab-pill">🏡 家照假</button>
+                    <button type="button" data-type="annual" onclick="selectRegisterType('annual')" class="jelly-btn tab-pill">☀️ 特休假</button>
+                    <button type="button" data-type="comp" onclick="selectRegisterType('comp')" class="jelly-btn tab-pill">⚡ 補休</button>
+                </div>
+
+                <!-- 目前假別剩餘額度提示條 -->
+                <div id="reg-active-status" class="modal-active-status">
+                    <span id="reg-active-name">🧸 育兒假</span>
+                    <span id="reg-active-rem">目前剩餘：30 天</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="register-form" onsubmit="submitLeaveRecord(event)" class="modal-scroll-area">
+            <div class="modal-body">
+                <input type="hidden" id="reg-type" value="parental">
+
+                <!-- 請假日期 -->
+                <div>
+                    <label for="reg-date" class="form-label">📅 請假日期</label>
+                    <input type="date" id="reg-date" required class="form-control-lg" onchange="validateRegisterForm()">
+                </div>
+
+                <!-- 特休早於 2027-07-01 警告橫幅 -->
+                <div id="annual-warning-banner" class="warning-banner hidden">
+                    ⚠️ 特休假需待 116/07/01（2027-07-01）後才可請休！
+                </div>
+
+                <!-- 請假天數 -->
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label for="reg-days" class="form-label" style="margin-bottom:0;">⏰ 請假天數 (天)</label>
+                        <span id="parental-unit-hint" style="font-size:11px; font-weight:900; color:var(--berry-red);">育兒假以整日 (1天) 計算</span>
+                    </div>
+
+                    <div class="duration-4-grid">
+                        <button type="button" data-dur="1" onclick="setDuration(1)" class="jelly-btn dur-btn selected">1 天</button>
+                        <button type="button" id="dur-05" data-dur="0.5" onclick="setDuration(0.5)" class="jelly-btn dur-btn">0.5 天</button>
+                        <button type="button" id="dur-025" data-dur="0.25" onclick="setDuration(0.25)" class="jelly-btn dur-btn">2hr (0.25)</button>
+                        <button type="button" id="dur-0125" data-dur="0.125" onclick="setDuration(0.125)" class="jelly-btn dur-btn">1hr (0.125)</button>
+                    </div>
+
+                    <input type="number" id="reg-days" value="1" min="0.125" max="60" step="0.125" required class="form-control-lg" style="text-align:center;" oninput="onCustomDaysInput()">
+                </div>
+
+                <!-- 備註 -->
+                <div>
+                    <label for="reg-note" class="form-label">📝 備註（選填）</label>
+                    <input type="text" id="reg-note" placeholder="例如：寶寶打預防針、身體不適" class="form-control-lg" style="font-size:14px; font-weight:700;">
+                </div>
+
+                <!-- 扣除後剩餘預覽 -->
+                <div class="preview-strip">
+                    <span style="color:var(--cocoa-mid);">扣除本次後剩餘：</span>
+                    <strong id="reg-after-preview" style="color:var(--berry-red);">3歲前剩 29 天</strong>
+                </div>
+
+                <!-- 表單錯誤提示 -->
+                <div id="reg-error-banner" class="warning-banner hidden"></div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-inner">
+                    <button type="submit" id="btn-confirm-submit" class="jelly-btn confirm-submit-btn">
+                        ✅ 確認登記並扣除額度
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ==========================================
+         5. 全螢幕請假明細視窗 (Records Modal)
+         ========================================== -->
+    <div id="records-modal" class="fullscreen-modal hidden" role="dialog" aria-modal="true" aria-label="請假明細紀錄">
+        <div class="modal-header">
+            <div class="modal-header-inner">
+                <div class="modal-top-bar">
+                    <h2 class="modal-title">📋 請假明細紀錄</h2>
+                    <button type="button" onclick="closeRecordsModal()" class="jelly-btn modal-close-btn">✕ 關閉</button>
+                </div>
+
+                <!-- 假別篩選膠囊 -->
+                <div class="pill-scroll-row" id="records-filter-pills">
+                    <button type="button" data-filter="all" onclick="setRecordsFilter('all')" class="jelly-btn tab-pill active">全部</button>
+                    <button type="button" data-filter="parental" onclick="setRecordsFilter('parental')" class="jelly-btn tab-pill">🧸 育兒假</button>
+                    <button type="button" data-filter="menstrual" onclick="setRecordsFilter('menstrual')" class="jelly-btn tab-pill">🌸 生理假</button>
+                    <button type="button" data-filter="family" onclick="setRecordsFilter('family')" class="jelly-btn tab-pill">🏡 家照假</button>
+                    <button type="button" data-filter="annual" onclick="setRecordsFilter('annual')" class="jelly-btn tab-pill">☀️ 特休假</button>
+                    <button type="button" data-filter="comp" onclick="setRecordsFilter('comp')" class="jelly-btn tab-pill">⚡ 補休</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-scroll-area">
+            <div class="modal-body" style="padding-bottom: calc(24px + env(safe-area-inset-bottom));">
+                <!-- 篩選統計摘要列 -->
+                <div class="records-summary-bar">
+                    <span id="records-filter-count">共 0 筆紀錄</span>
+                    <span id="records-filter-days">合計已請 0 天</span>
+                </div>
+
+                <!-- 明細清單容器 -->
+                <div id="records-list-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 常數與預設資料結構
+        // ==========================================
+        const STORAGE_KEY = 'xuan_happy_leave_2027_v1';
+        const ANNUAL_START_DATE = '2027-07-01'; // 民國 116 年 7 月 1 日
+
+        const LEAVE_TYPES = {
+            parental:  { icon: '🧸', name: '育兒假',     short: '育兒假', bg: '#FFE4E6', border: '#FDA4AF', text: '#BE123C' },
+            menstrual: { icon: '🌸', name: '生理假',     short: '生理假', bg: '#FCE7F3', border: '#F9A8D4', text: '#9D174D' },
+            family:    { icon: '🏡', name: '家庭照顧假', short: '家照假', bg: '#DCFCE7', border: '#86EFAC', text: '#166534' },
+            annual:    { icon: '☀️', name: '特休假',     short: '特休假', bg: '#FEF3C7', border: '#FCD34D', text: '#92400E' },
+            comp:      { icon: '⚡', name: '加班補休',   short: '補休',   bg: '#F3E8FF', border: '#D8B4FE', text: '#6B21A8' }
+        };
+
+        const DEFAULT_STATE = {
+            settings: {
+                under3Max: 30,
+                total9Max: 60,
+                priorLeaveDays: 0,
+                menstrualMax: 3,
+                familyMax: 7,
+                annualMax: 0,
+                compMax: 1
+            },
+            records: []
+        };
+
+        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let currentRecordsFilter = 'all';
+
+        // ==========================================
+        // 2. DOMContentLoaded 安全初始化
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadStateFromStorage();
+                syncSettingsInputs();
+                const dateEl = document.getElementById('reg-date');
+                if (dateEl) dateEl.value = getTodayISO();
+                renderAll();
+            } catch (err) {
+                console.error('初始化異常:', err);
+                renderAll();
+            }
+        });
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    if (parsed.settings && typeof parsed.settings === 'object') {
+                        appState.settings = { ...DEFAULT_STATE.settings, ...parsed.settings };
+                    }
+                    if (Array.isArray(parsed.records)) {
+                        appState.records = parsed.records.map(r => ({
+                            id: r.id || ('rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+                            type: LEAVE_TYPES[r.type] ? r.type : 'parental',
+                            date: typeof r.date === 'string' ? r.date : getTodayISO(),
+                            days: Math.max(0.125, Number(r.days) || 1),
+                            note: typeof r.note === 'string' ? r.note : '',
+                            createdAt: Number(r.createdAt) || Date.now()
+                        }));
+                    }
+                }
+            } catch (e) {
+                console.warn('無法讀取 localStorage，使用預設值:', e);
+            }
+        }
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                showToast('儲存至本機失敗，請確認瀏覽器空間權限', true);
+            }
+        }
+
+        function syncSettingsInputs() {
+            const s = appState.settings;
+            document.getElementById('set-under3').value = s.under3Max;
+            document.getElementById('set-total9').value = s.total9Max;
+            document.getElementById('set-prior').value = s.priorLeaveDays;
+            document.getElementById('set-menstrual').value = s.menstrualMax;
+            document.getElementById('set-family').value = s.familyMax;
+            document.getElementById('set-annual').value = s.annualMax;
+            document.getElementById('set-comp').value = s.compMax;
+        }
+
+        // ==========================================
+        // 3. 數值格式化與額度計算引擎
+        // ==========================================
+        function round3(num) {
+            return Math.round((Number(num) || 0) * 1000) / 1000;
+        }
+
+        function formatDaysDisplay(days) {
+            const d = round3(days);
+            if (Number.isInteger(d)) return `${d} 天`;
+            const hrs = Math.round(d * 8 * 10) / 10;
+            return `${d} 天 (${hrs}hr)`;
+        }
+
+        function getTodayISO() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function computeBalances() {
+            const s = appState.settings;
+            const used = { parental: 0, menstrual: 0, family: 0, annual: 0, comp: 0 };
+
+            appState.records.forEach(r => {
+                if (used[r.type] !== undefined) {
+                    used[r.type] = round3(used[r.type] + (Number(r.days) || 0));
+                }
+            });
+
+            // 育兒假計算：滿3歲前剩餘、滿9歲前總剩餘（自動含未用完遞延）
+            const under3Max = Math.max(0, Number(s.under3Max) || 0);
+            const total9Max = Math.max(under3Max, Number(s.total9Max) || 0);
+            const under3Rem = Math.max(0, round3(under3Max - used.parental));
+            const total9Rem = Math.max(0, round3(total9Max - used.parental));
+            const deferredAvailable = Math.max(0, round3(total9Rem - under3Rem));
+
+            // 前 6 個月有薪留停總額度 (180 天上限)
+            const paid180Cap = 180;
+            const priorDays = Math.max(0, Number(s.priorLeaveDays) || 0);
+            const paid180Used = round3(priorDays + used.parental);
+            const paid180Rem = Math.max(0, round3(paid180Cap - paid180Used));
+
+            return {
+                parental: {
+                    used: used.parental,
+                    under3Max,
+                    under3Rem,
+                    total9Max,
+                    total9Rem,
+                    deferredAvailable,
+                    paid180Cap,
+                    priorDays,
+                    paid180Used,
+                    paid180Rem
+                },
+                menstrual: {
+                    max: Number(s.menstrualMax) || 0,
+                    used: used.menstrual,
+                    rem: Math.max(0, round3((Number(s.menstrualMax) || 0) - used.menstrual))
+                },
+                family: {
+                    max: Number(s.familyMax) || 0,
+                    used: used.family,
+                    rem: Math.max(0, round3((Number(s.familyMax) || 0) - used.family))
+                },
+                annual: {
+                    max: Number(s.annualMax) || 0,
+                    used: used.annual,
+                    rem: Math.max(0, round3((Number(s.annualMax) || 0) - used.annual))
+                },
+                comp: {
+                    max: Number(s.compMax) || 0,
+                    used: used.comp,
+                    rem: Math.max(0, round3((Number(s.compMax) || 0) - used.comp))
+                }
+            };
+        }
+
+        // ==========================================
+        // 4. 全畫面渲染更新
+        // ==========================================
+        function renderAll() {
+            const bal = computeBalances();
+
+            // 1. 育兒假主卡片
+            document.getElementById('val-under3-rem').textContent = bal.parental.under3Rem;
+            document.getElementById('val-under3-max').textContent = `/ ${bal.parental.under3Max} 天`;
+            document.getElementById('lbl-under3-used').textContent = `已請 ${bal.parental.used} 天`;
+
+            document.getElementById('val-total9-rem').textContent = bal.parental.total9Rem;
+            document.getElementById('val-total9-max').textContent = `/ ${bal.parental.total9Max} 天`;
+            document.getElementById('lbl-total9-used').textContent = `已請 ${bal.parental.used} 天`;
+            document.getElementById('lbl-deferred-days').textContent = `含 3 歲前可遞延 ${bal.parental.deferredAvailable} 天`;
+
+            // 前 6 個月 180 天有薪留停進度條
+            document.getElementById('lbl-paid180-rem').textContent = `剩餘 ${bal.parental.paid180Rem} 天`;
+            const pct180 = Math.min(100, Math.round((bal.parental.paid180Used / bal.parental.paid180Cap) * 100));
+            document.getElementById('bar-paid180').style.width = `${pct180}%`;
+            document.getElementById('lbl-paid180-detail').textContent =
+                `已用 ${bal.parental.paid180Used} 天（整段留停 ${bal.parental.priorDays} 天 + 單日育兒假 ${bal.parental.used} 天）`;
+
+            // 2. 公司內部四大假別卡片
+            document.getElementById('val-menstrual-rem').textContent = bal.menstrual.rem;
+            document.getElementById('foot-menstrual').textContent = `已請 ${bal.menstrual.used} / 總額 ${bal.menstrual.max} 天`;
+
+            document.getElementById('val-family-rem').textContent = bal.family.rem;
+            document.getElementById('foot-family').textContent = `已請 ${bal.family.used} / 總額 ${bal.family.max} 天`;
+
+            document.getElementById('val-annual-rem').textContent = bal.annual.rem;
+            document.getElementById('foot-annual').textContent = `已請 ${bal.annual.used} / 總額 ${bal.annual.max} 天`;
+
+            document.getElementById('val-comp-rem').textContent = bal.comp.rem;
+            document.getElementById('foot-comp').textContent = `已請 ${bal.comp.used} / 總額 ${bal.comp.max} 天`;
+
+            // 3. 底部固定快捷列即時剩餘徽章 & 總筆數
+            document.getElementById('dock-rem-parental').textContent = `剩${bal.parental.under3Rem}天`;
+            document.getElementById('dock-rem-menstrual').textContent = `剩${bal.menstrual.rem}天`;
+            document.getElementById('dock-rem-family').textContent = `剩${bal.family.rem}天`;
+            document.getElementById('dock-rem-annual').textContent = `剩${bal.annual.rem}天`;
+            document.getElementById('dock-rem-comp').textContent = `剩${bal.comp.rem}天`;
+            document.getElementById('dock-total-count').textContent = appState.records.length;
+
+            // 4. 更新明細清單 (若明細視窗開啟中也會即時同步)
+            renderRecordsModalContent();
+        }
+
+        // ==========================================
+        // 5. 抽屜與加班補休快捷累加
+        // ==========================================
+        function toggleDrawer(drawerId) {
+            const target = document.getElementById(drawerId);
+            const otherId = drawerId === 'settings-drawer' ? 'backup-drawer' : 'settings-drawer';
+            document.getElementById(otherId).classList.add('hidden');
+            target.classList.toggle('hidden');
+        }
+
+        function saveSettingsFromDrawer() {
+            const under3 = Math.max(0, parseInt(document.getElementById('set-under3').value, 10) || 0);
+            const total9 = Math.max(under3, parseInt(document.getElementById('set-total9').value, 10) || 0);
+            const prior = Math.max(0, parseInt(document.getElementById('set-prior').value, 10) || 0);
+
+            document.getElementById('set-total9').value = total9;
+
+            appState.settings = {
+                under3Max: under3,
+                total9Max: total9,
+                priorLeaveDays: prior,
+                menstrualMax: Math.max(0, round3(document.getElementById('set-menstrual').value)),
+                familyMax: Math.max(0, round3(document.getElementById('set-family').value)),
+                annualMax: Math.max(0, round3(document.getElementById('set-annual').value)),
+                compMax: Math.max(0, round3(document.getElementById('set-comp').value))
+            };
+
+            saveStateToStorage();
+            renderAll();
+            validateRegisterForm();
+            document.getElementById('settings-drawer').classList.add('hidden');
+            showToast('⚙️ 設定已儲存並更新剩餘額度！');
+        }
+
+        function quickAddComp(incrementDays) {
+            const updated = round3((Number(appState.settings.compMax) || 0) + incrementDays);
+            appState.settings.compMax = updated;
+            document.getElementById('set-comp').value = updated;
+            saveStateToStorage();
+            renderAll();
+            const label = incrementDays === 0.125 ? '+1hr (0.125天)' : '+0.5天';
+            showToast(`⚡ 加班補休已增加 ${label}，目前總額 ${updated} 天`);
+        }
+
+        // ==========================================
+        // 6. 全螢幕請假登記視窗 (Register Modal)
+        // ==========================================
+        function openRegisterModal(leaveType) {
+            document.getElementById('settings-drawer').classList.add('hidden');
+            document.getElementById('backup-drawer').classList.add('hidden');
+            document.getElementById('records-modal').classList.add('hidden');
+
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const dateEl = document.getElementById('reg-date');
+            if (!dateEl.value) dateEl.value = getTodayISO();
+
+            selectRegisterType(leaveType || 'parental');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('register-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            document.getElementById('reg-error-banner').classList.add('hidden');
+        }
+
+        function selectRegisterType(type) {
+            const validType = LEAVE_TYPES[type] ? type : 'parental';
+            document.getElementById('reg-type').value = validType;
+            document.getElementById('reg-error-banner').classList.add('hidden');
+
+            // 切換頂部膠囊 active 樣式
+            document.querySelectorAll('#reg-type-pills .tab-pill').forEach(btn => {
+                if (btn.getAttribute('data-type') === validType) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            const daysEl = document.getElementById('reg-days');
+            const hintEl = document.getElementById('parental-unit-hint');
+            const subBtns = ['dur-05', 'dur-025', 'dur-0125'];
+
+            if (validType === 'parental') {
+                hintEl.classList.remove('hidden');
+                daysEl.step = '1';
+                daysEl.min = '1';
+                setDuration(1);
+                subBtns.forEach(id => { document.getElementById(id).disabled = true; });
+            } else {
+                hintEl.classList.add('hidden');
+                daysEl.step = '0.125';
+                daysEl.min = '0.125';
+                if (Number(daysEl.value) <= 0) setDuration(1);
+                subBtns.forEach(id => { document.getElementById(id).disabled = false; });
+            }
+
+            validateRegisterForm();
+        }
+
+        function setDuration(val) {
+            document.getElementById('reg-days').value = val;
+            highlightDurationBtn(val);
+            validateRegisterForm();
+        }
+
+        function onCustomDaysInput() {
+            const val = round3(document.getElementById('reg-days').value);
+            highlightDurationBtn(val);
+            validateRegisterForm();
+        }
+
+        function highlightDurationBtn(val) {
+            document.querySelectorAll('.duration-4-grid .dur-btn').forEach(btn => {
+                const btnVal = Number(btn.getAttribute('data-dur'));
+                if (Math.abs(btnVal - val) < 1e-6) btn.classList.add('selected');
+                else btn.classList.remove('selected');
+            });
+        }
+
+        function validateRegisterForm() {
+            const type = document.getElementById('reg-type').value;
+            const dateStr = document.getElementById('reg-date').value;
+            const daysVal = round3(document.getElementById('reg-days').value);
+            const bal = computeBalances();
+            const cfg = LEAVE_TYPES[type] || LEAVE_TYPES.parental;
+
+            // 更新目前假別狀態條
+            const statusStrip = document.getElementById('reg-active-status');
+            statusStrip.style.backgroundColor = cfg.bg;
+            statusStrip.style.borderColor = cfg.border;
+            statusStrip.style.color = cfg.text;
+            document.getElementById('reg-active-name').textContent = `${cfg.icon} ${cfg.name}`;
+
+            const activeRemEl = document.getElementById('reg-active-rem');
+            const previewEl = document.getElementById('reg-after-preview');
+            const annualWarn = document.getElementById('annual-warning-banner');
+            const submitBtn = document.getElementById('btn-confirm-submit');
+
+            // 特休日期檢核 (< 2027-07-01 禁用送出)
+            if (type === 'annual' && dateStr && dateStr < ANNUAL_START_DATE) {
+                annualWarn.classList.remove('hidden');
+                submitBtn.disabled = true;
+            } else {
+                annualWarn.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+
+            if (type === 'parental') {
+                activeRemEl.textContent = `剩餘：3歲前 ${bal.parental.under3Rem} 天 / 9歲前 ${bal.parental.total9Rem} 天`;
+                const afterU3 = Math.max(0, round3(bal.parental.under3Rem - daysVal));
+                const afterT9 = Math.max(0, round3(bal.parental.total9Rem - daysVal));
+                previewEl.textContent = `3歲前剩 ${afterU3} 天（9歲前剩 ${afterT9} 天）`;
+                previewEl.style.color = daysVal > bal.parental.under3Rem ? '#9F1239' : '#BE123C';
+            } else {
+                const info = bal[type];
+                activeRemEl.textContent = `目前剩餘：${info.rem} 天（總額 ${info.max} 天）`;
+                const afterRem = Math.max(0, round3(info.rem - daysVal));
+                previewEl.textContent = `${cfg.name}剩 ${afterRem} 天`;
+                previewEl.style.color = daysVal > info.rem ? '#9F1239' : '#166534';
+            }
+        }
+
+        function submitLeaveRecord(event) {
+            event.preventDefault();
+            const errBanner = document.getElementById('reg-error-banner');
+            errBanner.classList.add('hidden');
+
+            const type = document.getElementById('reg-type').value;
+            const dateStr = document.getElementById('reg-date').value;
+            const daysVal = round3(document.getElementById('reg-days').value);
+            const noteStr = document.getElementById('reg-note').value.trim();
+
+            if (!dateStr || isNaN(daysVal) || daysVal <= 0) {
+                showRegisterError('請選擇請假日期並輸入大於 0 的天數！');
+                return;
+            }
+
+            const bal = computeBalances();
+            const cfg = LEAVE_TYPES[type] || LEAVE_TYPES.parental;
+
+            if (type === 'parental') {
+                if (!Number.isInteger(daysVal)) {
+                    showRegisterError('育兒假需以整日（1 天）為單位登記喔！');
+                    return;
+                }
+                if (daysVal > bal.parental.under3Rem) {
+                    showRegisterError(`滿 3 歲前育兒假剩餘 ${bal.parental.under3Rem} 天，額度不足！`);
+                    return;
+                }
+                if (daysVal > bal.parental.total9Rem) {
+                    showRegisterError(`滿 9 歲前育兒假剩餘 ${bal.parental.total9Rem} 天，額度不足！`);
+                    return;
+                }
+                if (daysVal > bal.parental.paid180Rem) {
+                    showRegisterError(`前 6 個月 180 天有薪額度僅剩 ${bal.parental.paid180Rem} 天！`);
+                    return;
+                }
+            } else {
+                if (type === 'annual' && dateStr < ANNUAL_START_DATE) {
+                    showRegisterError('特休假需待 116/07/01（2027-07-01）後才可請休！');
+                    return;
+                }
+                const info = bal[type];
+                if (daysVal > info.rem + 1e-6) {
+                    showRegisterError(`${cfg.name}目前僅剩 ${info.rem} 天，額度不足！`);
+                    return;
+                }
+            }
+
+            appState.records.push({
+                id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                type,
+                date: dateStr,
+                days: daysVal,
+                note: noteStr,
+                createdAt: Date.now()
+            });
+
+            // 依日期由新到舊排序
+            appState.records.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+
+            saveStateToStorage();
+            renderAll();
+
+            document.getElementById('reg-note').value = '';
+            closeRegisterModal();
+            showToast(`${cfg.icon} 已登記 ${dateStr}「${cfg.name}」${daysVal} 天！`);
+        }
+
+        function showRegisterError(msg) {
+            const errBanner = document.getElementById('reg-error-banner');
+            errBanner.textContent = '⚠️ ' + msg;
+            errBanner.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 7. 全螢幕請假明細視窗 (Records Modal)
+        // ==========================================
+        function openRecordsModal() {
+            document.getElementById('settings-drawer').classList.add('hidden');
+            document.getElementById('backup-drawer').classList.add('hidden');
+            document.getElementById('register-modal').classList.add('hidden');
+
+            document.getElementById('records-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            renderRecordsModalContent();
+        }
+
+        function closeRecordsModal() {
+            document.getElementById('records-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function setRecordsFilter(filterKey) {
+            currentRecordsFilter = filterKey;
+            document.querySelectorAll('#records-filter-pills .tab-pill').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filterKey) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            renderRecordsModalContent();
+        }
+
+        function jumpFromEmptyToRegister() {
+            closeRecordsModal();
+            const targetType = currentRecordsFilter === 'all' ? 'parental' : currentRecordsFilter;
+            openRegisterModal(targetType);
+        }
+
+        function renderRecordsModalContent() {
+            const listEl = document.getElementById('records-list-container');
+            const countEl = document.getElementById('records-filter-count');
+            const daysEl = document.getElementById('records-filter-days');
+
+            const filtered = appState.records.filter(r =>
+                currentRecordsFilter === 'all' || r.type === currentRecordsFilter
+            );
+
+            const totalDays = filtered.reduce((acc, r) => round3(acc + (Number(r.days) || 0)), 0);
+            countEl.textContent = `共 ${filtered.length} 筆紀錄`;
+            daysEl.textContent = `合計已請 ${totalDays} 天`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-card">
+                        <div style="font-size:40px; margin-bottom:8px;">🧸✨</div>
+                        <div style="font-size:15px; font-weight:900; color:var(--cocoa-dark);">目前還沒有這類請假紀錄喔！</div>
+                        <div style="font-size:12px; font-weight:700; color:var(--cocoa-mid); margin-top:4px;">點擊下方按鈕即可快速登記，系統會自動計算剩餘天數</div>
+                        <button type="button" onclick="jumpFromEmptyToRegister()" class="jelly-btn pill-btn" style="margin-top:16px; min-height:46px; padding:0 18px; background-color:var(--pink-badge); border:2px solid var(--berry-red); color:#FFFFFF; font-size:14px;">
+                            ✏️ 立即登記一筆
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(r => {
+                const cfg = LEAVE_TYPES[r.type] || LEAVE_TYPES.parental;
+                const noteHtml = r.note ? `<div class="rec-note-text">📝 ${escapeHTML(r.note)}</div>` : '';
+                return `
+                    <div class="record-card">
+                        <div class="record-info">
+                            <div class="record-badges-row">
+                                <span class="rec-type-badge" style="background-color:${cfg.bg}; border-color:${cfg.border}; color:${cfg.text};">
+                                    ${cfg.icon} ${cfg.name}
+                                </span>
+                                <span class="rec-date-text">${r.date}</span>
+                                <span class="rec-days-badge">${formatDaysDisplay(r.days)}</span>
+                            </div>
+                            ${noteHtml}
+                        </div>
+                        <button type="button" onclick="confirmDeleteRecord('${r.id}')" class="jelly-btn rec-delete-btn">
+                            🗑️ 刪除
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function confirmDeleteRecord(recordId) {
+            const rec = appState.records.find(r => r.id === recordId);
+            if (!rec) return;
+            const cfg = LEAVE_TYPES[rec.type] || LEAVE_TYPES.parental;
+            openConfirmDialog(
+                '確定要刪除這筆紀錄嗎？',
+                `將刪除 ${rec.date}「${cfg.name}」${formatDaysDisplay(rec.days)}，刪除後會自動加回剩餘額度！`,
+                () => {
+                    appState.records = appState.records.filter(r => r.id !== recordId);
+                    saveStateToStorage();
+                    renderAll();
+                    showToast(`🗑️ 已刪除並自動加回 ${rec.days} 天額度`);
+                }
+            );
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==========================================
+        // 8. 匯出 CSV / JSON 備份與還原
+        // ==========================================
+        function exportCSV() {
+            const bal = computeBalances();
+            let csv = '\uFEFF';
+            csv += `育兒假3歲前剩餘,${bal.parental.under3Rem}/${bal.parental.under3Max},育兒假9歲前總剩餘,${bal.parental.total9Rem}/${bal.parental.total9Max},180天有薪剩餘,${bal.parental.paid180Rem}/180\n`;
+            csv += `生理假剩餘,${bal.menstrual.rem}/${bal.menstrual.max},家庭照顧假剩餘,${bal.family.rem}/${bal.family.max},特休假剩餘,${bal.annual.rem}/${bal.annual.max},加班補休剩餘,${bal.comp.rem}/${bal.comp.max}\n\n`;
+            csv += '請假日期,假別,請假天數(天),備註\n';
+
+            appState.records.forEach(r => {
+                const name = (LEAVE_TYPES[r.type] || LEAVE_TYPES.parental).name;
+                const safeNote = (r.note || '').replace(/"/g, '""');
+                csv += `${r.date},"${name}",${r.days},"${safeNote}"\n`;
+            });
+
+            triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `璇の快樂time_請假報表_${getTodayISO()}.csv`);
+            showToast('📊 CSV 報表已匯出！');
+        }
+
+        function exportJSON() {
+            const payload = {
+                app: '【璇の快樂time】2027 育兒與請假小手帳',
+                exportedAt: new Date().toISOString(),
+                data: appState
+            };
+            triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `璇の快樂time_備份_${getTodayISO()}.json`);
+            showToast('📥 JSON 備份檔已下載！');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const incoming = parsed.data ? parsed.data : parsed;
+                    if (!incoming.settings || !Array.isArray(incoming.records)) {
+                        throw new Error('格式錯誤');
+                    }
+                    openConfirmDialog(
+                        '確定要還原這份 JSON 備份嗎？',
+                        `檔案內共有 ${incoming.records.length} 筆請假紀錄，還原後將覆蓋目前資料。`,
+                        () => {
+                            appState.settings = { ...DEFAULT_STATE.settings, ...incoming.settings };
+                            appState.records = incoming.records.map(r => ({
+                                id: r.id || ('rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+                                type: LEAVE_TYPES[r.type] ? r.type : 'parental',
+                                date: typeof r.date === 'string' ? r.date : getTodayISO(),
+                                days: Math.max(0.125, Number(r.days) || 1),
+                                note: typeof r.note === 'string' ? r.note : '',
+                                createdAt: Number(r.createdAt) || Date.now()
+                            }));
+                            saveStateToStorage();
+                            syncSettingsInputs();
+                            renderAll();
+                            document.getElementById('backup-drawer').classList.add('hidden');
+                            showToast('📤 JSON 備份已成功還原！');
+                        }
+                    );
+                } catch (err) {
+                    showToast('還原失敗：請確認選擇的是正確的 JSON 備份檔', true);
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function triggerDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==========================================
+        // 9. 自訂確認對話框 & Toast 提示
+        // ==========================================
+        let confirmActionCallback = null;
+
+        function openConfirmDialog(title, msg, callback) {
+            document.getElementById('confirm-title').textContent = '🐰 ' + title;
+            document.getElementById('confirm-msg').textContent = msg;
+            confirmActionCallback = callback;
+            document.getElementById('confirm-dialog').classList.remove('hidden');
+        }
+
+        function closeConfirmDialog() {
+            document.getElementById('confirm-dialog').classList.add('hidden');
+            confirmActionCallback = null;
+        }
+
+        document.getElementById('confirm-cancel').addEventListener('click', closeConfirmDialog);
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+            if (typeof confirmActionCallback === 'function') confirmActionCallback();
+            closeConfirmDialog();
+        });
+
+        function showToast(message, isError = false) {
+            const wrap = document.getElementById('toast-container');
+            const pill = document.createElement('div');
+            pill.className = 'toast-pill' + (isError ? ' error' : '');
+            pill.textContent = message;
+            wrap.appendChild(pill);
+            setTimeout(() => {
+                if (pill.parentNode) pill.parentNode.removeChild(pill);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
